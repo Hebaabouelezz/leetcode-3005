@@ -1,0 +1,23 @@
+public class Solution {
+    public int MaxFrequencyElements(int[] nums) {
+        var frequency = new Dictionary<int,int>();
+        foreach(int x in nums){
+            if(frequency.ContainsKey(x)){
+                frequency[x]++;
+            }
+            else{
+                frequency[x]=1;
+            }
+}
+
+            int maxfrequency = frequency.Values.Max();
+            int result=0;
+            foreach(var c in frequency.Values){
+                if(c==maxfrequency){
+                     result+=c;
+                }
+            }
+
+        return result;
+    }
+}
